@@ -18,7 +18,7 @@ interface ClanWinLoss {
     losses: number;
 }
 
-export interface DeckStats {
+interface DeckStats {
     totalWins: number;
     totalLosses: number;
     byOpponentClan: Record<string, ClanWinLoss>;
@@ -26,7 +26,7 @@ export interface DeckStats {
     byLossReason: ReasonCounts;
 }
 
-export interface DeckStatsDocument extends Document {
+interface DeckStatsDocument extends Document {
     deckId: unknown;
     username: string;
     contentHash: string;

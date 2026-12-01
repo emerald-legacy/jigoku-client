@@ -6,8 +6,6 @@ import * as actions from "./actions";
 import { useAppDispatch } from "./hooks";
 import type { Deck } from "./types/deck";
 
-export { default as InnerDeckStatus } from "./InnerDeckStatus";
-
 interface DeckStatusOwnProps {
     className?: string;
     deck?: Deck;

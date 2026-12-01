@@ -1,3 +1,5 @@
+import { defaultPatronSettings, DEFAULT_PATRON_DIAL } from "../shared/patronDefaults.js";
+
 const defaultWindows = {
     dynasty: true,
     draw: true,
@@ -29,13 +31,6 @@ const defaultTimerSettings = {
     eventsInDeck: false
 };
 
-const defaultPatronSettings = {
-    dial: "wood/default",
-    tokens: "default",
-    rings: "default",
-    usePromos: false
-};
-
 function getUserWithDefaultsSet(user) {
     let userToReturn = user;
 
@@ -47,7 +42,7 @@ function getUserWithDefaultsSet(user) {
     userToReturn.settings.optionSettings = Object.assign({}, defaultOptionSettings, userToReturn.settings.optionSettings);
     userToReturn.settings.timerSettings = Object.assign({}, defaultTimerSettings, userToReturn.settings.timerSettings);
     const patronDefaults = userToReturn.permissions?.isPatron
-        ? Object.assign({}, defaultPatronSettings, { dial: "nacre/default" })
+        ? Object.assign({}, defaultPatronSettings, { dial: DEFAULT_PATRON_DIAL })
         : defaultPatronSettings;
     userToReturn.settings.patron = Object.assign({}, patronDefaults, userToReturn.settings.patron);
     userToReturn.permissions = Object.assign({}, userToReturn.permissions);

@@ -2,8 +2,6 @@ import type { User } from "./types/user";
 import type { PlayerOptionSettings, PatronSettings } from "./types/game";
 import { normalizePatronSettings } from "./boardCosmetics";
 
-export const defaultPatronProfileSettings: Required<PatronSettings> = normalizePatronSettings(undefined);
-
 export interface ProfileAccount {
     email: string;
     currentPassword: string;
@@ -31,9 +29,9 @@ export interface ProfileState {
     successMessage?: string;
 }
 
-export type ToggleMap = "promptedActionWindows" | "optionSettings" | "timerSettings";
+type ToggleMap = "promptedActionWindows" | "optionSettings" | "timerSettings";
 
-export type ProfileAction =
+type ProfileAction =
     | { type: "account"; field: keyof ProfileAccount; value: string }
     | { type: "setting"; field: "disableGravatar" | "windowTimer" | "background" | "cardSize"; value: boolean | number | string }
     | { type: "patron"; field: keyof PatronSettings; value: string | boolean }

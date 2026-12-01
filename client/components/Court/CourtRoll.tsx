@@ -7,7 +7,7 @@ const GLYPHS = {
     spectating: "◇"
 } as const;
 
-export type CourtStatus = keyof typeof GLYPHS;
+type CourtStatus = keyof typeof GLYPHS;
 
 interface CourtRollProps {
     users: OnlineUser[];

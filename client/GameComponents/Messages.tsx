@@ -272,4 +272,3 @@ function InnerMessages({ messages, onCardMouseOut, onCardMouseOver }: InnerMessa
 InnerMessages.displayName = "Messages";
 
 export default InnerMessages;
-export { InnerMessages };

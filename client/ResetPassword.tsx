@@ -9,7 +9,7 @@ import { rejectionMessage } from "./util";
 
 type ValidationMap = Record<string, string>;
 
-export function ResetPassword() {
+function ResetPassword() {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const [searchParams] = useSearchParams();

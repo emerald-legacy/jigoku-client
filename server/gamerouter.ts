@@ -27,7 +27,7 @@ const ONE_SECOND = 1000;
 const FIFTEEN_SECONDS = 15 * ONE_SECOND;
 const THIRTY_SECONDS = 30 * ONE_SECOND;
 
-export interface GameWorker {
+interface GameWorker {
     identity: string;
     maxGames: number;
     numGames: number;
@@ -40,7 +40,7 @@ export interface GameWorker {
     lastMessage?: number;
 }
 
-export interface RouterGame {
+interface RouterGame {
     id: string;
     node?: { identity: string; address?: string; port?: number; protocol?: string } | null;
     getSaveState?: () => GameRecord;

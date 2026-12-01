@@ -26,7 +26,7 @@ interface TypeaheadInputProps {
     validationMessage?: string;
 }
 
-export interface TypeaheadInputHandle {
+interface TypeaheadInputHandle {
     clear: () => void;
 }
 

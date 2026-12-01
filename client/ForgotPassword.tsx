@@ -9,7 +9,7 @@ import { getRecaptchaToken, loadRecaptcha } from "./recaptcha";
 
 type ValidationMap = Record<string, string>;
 
-export function ForgotPassword() {
+function ForgotPassword() {
     const dispatch = useAppDispatch();
     const [username, setUsername] = useState("");
     const [validation, setValidation] = useState<ValidationMap>({});

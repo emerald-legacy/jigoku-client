@@ -24,7 +24,7 @@ interface PlayerStatsBoxProps {
     onAnimationEnd?: (playerName: string) => void;
 }
 
-export function PlayerStatsBox({
+function PlayerStatsBox({
     clockState,
     firstPlayer,
     handSize,

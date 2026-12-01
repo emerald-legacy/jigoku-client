@@ -4,7 +4,7 @@ export const iconsElement = ["air", "earth", "fire", "water", "void"];
 export const iconsClan = ["crab", "crane", "dragon", "lion", "phoenix", "scorpion", "unicorn"];
 
 /** Resource words: an icon only after a count ("1 fate", "a card"), not as a verb or noun ("honor them", "a facedown card"). */
-export const countedIcons = ["fate", "honor", "card", "cards"];
+const countedIcons = ["fate", "honor", "card", "cards"];
 
 const COUNT = /^([+-]?\d+|a|one|two|three|four|five|six|seven|eight|nine|ten)$/i;
 

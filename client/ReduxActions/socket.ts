@@ -1,4 +1,4 @@
-import type { Dispatch } from "redux";
+import type { Dispatch } from "@reduxjs/toolkit";
 import { getLobbySocket, getGameSocket, setGameSocket } from "../socket";
 import {
     socketConnected,

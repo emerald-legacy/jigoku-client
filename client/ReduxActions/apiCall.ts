@@ -1,6 +1,6 @@
 import { httpErrorStatus, type HttpResponse } from "../http.js";
 
-export interface ApiFailure {
+interface ApiFailure {
     message: string;
     status?: number;
 }
