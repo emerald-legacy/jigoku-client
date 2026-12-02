@@ -20,15 +20,27 @@ interface ValidateResult {
     extendedStatus?: string[];
 }
 
+const CACHE_TTL_MS = 1000 * 60 * 60 * 1; // 1 hour
+
+// Server-side (lobby) cache: there's no localStorage in Node. Module-level, because a new
+// DeckValidator is created per validation. Lives until the lobby restarts.
+const serverCache = new Map<string, CachedValue>();
+
 class ValidatorCache {
     updateCache(key: string, value: CachedValue) {
+        value.expiryTime = Date.now() + CACHE_TTL_MS;
+
         if(typeof window === "undefined") {
+            const now = Date.now();
+            for(const [cachedKey, cached] of serverCache) {
+                if(!cached.expiryTime || cached.expiryTime < now) {
+                    serverCache.delete(cachedKey);
+                }
+            }
+            serverCache.set(key, value);
             return;
         }
 
-        const expiryTime = Date.now() + (1000 * 60 * 60 * 1); // 1 hour
-
-        value.expiryTime = expiryTime;
         const json = JSON.stringify(value);
 
         localStorage.setItem(key, json);
@@ -36,7 +48,15 @@ class ValidatorCache {
 
     getCache(key: string): CachedValue | null {
         if(typeof window === "undefined") {
-            return null;
+            const cached = serverCache.get(key);
+            if(!cached) {
+                return null;
+            }
+            if(!cached.expiryTime || cached.expiryTime < Date.now()) {
+                serverCache.delete(key);
+                return null;
+            }
+            return { ...cached };
         }
 
         const cachedValue = localStorage.getItem(key);
