@@ -6,14 +6,14 @@ import { useEffect, useState } from "react";
 const cache = new Map<string, boolean>();
 const inFlight = new Map<string, Promise<boolean>>();
 
-export function getCachedPatronStatus(username?: string | null): boolean {
+function getCachedPatronStatus(username?: string | null): boolean {
     if(!username) {
         return false;
     }
     return cache.get(username) ?? false;
 }
 
-export function fetchPatronStatus(username?: string | null): Promise<boolean> {
+function fetchPatronStatus(username?: string | null): Promise<boolean> {
     if(!username) {
         return Promise.resolve(false);
     }

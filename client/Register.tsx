@@ -9,7 +9,7 @@ import { rejectionMessage } from "./util";
 
 type ValidationMap = Record<string, string>;
 
-export function Register() {
+function Register() {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const [username, setUsername] = useState("");

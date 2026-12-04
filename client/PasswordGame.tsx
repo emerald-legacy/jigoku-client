@@ -15,7 +15,7 @@ interface InnerPasswordGameProps {
     passwordJoinType?: string;
 }
 
-export function InnerPasswordGame({ cancelPasswordJoin, passwordError, passwordGame, passwordJoinType }: InnerPasswordGameProps) {
+function InnerPasswordGame({ cancelPasswordJoin, passwordError, passwordGame, passwordJoinType }: InnerPasswordGameProps) {
     const [password, setPassword] = useState("");
 
     const onJoinClick = (event: React.MouseEvent) => {

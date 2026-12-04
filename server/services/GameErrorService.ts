@@ -3,7 +3,7 @@ import type { Collection, Db, ObjectId } from "mongodb";
 import { toObjectId } from "../db.js";
 import logger from "../log.js";
 
-export interface GameErrorRecord {
+interface GameErrorRecord {
     _id?: ObjectId;
     gameId: string | null;
     gameName?: string;

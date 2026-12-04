@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { DraggableData, DraggableEvent } from "react-draggable";
 
-export interface Point {
+interface Point {
     x: number;
     y: number;
 }
@@ -13,7 +13,7 @@ export interface Bounds {
     bottom: number;
 }
 
-export interface BoardSize {
+interface BoardSize {
     /** The window */
     width: number;
     height: number;
@@ -36,7 +36,7 @@ function readBoardContentSize() {
     return { width, height };
 }
 
-export function readBoardSize(): BoardSize {
+function readBoardSize(): BoardSize {
     const width = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
     const height = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
     const content = readBoardContentSize();

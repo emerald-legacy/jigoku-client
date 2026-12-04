@@ -1,5 +1,8 @@
 import type { User } from "./types/user";
 import { asset } from "./assetUrl";
+import { DEFAULT_DIAL, DEFAULT_PATRON_DIAL, DEFAULT_TOKENS, DEFAULT_RINGS, defaultPatronSettings as sharedPatronDefaults } from "../shared/patronDefaults";
+
+export { DEFAULT_TOKENS, DEFAULT_RINGS };
 
 // Registry + resolution for board cosmetics. Two axes:
 //   MATERIAL  wood (free) · nacre, gold (patron)
@@ -16,19 +19,13 @@ import { asset } from "./assetUrl";
 // - Fate + honor tokens are VIEWER-personal: only you see your own token material,
 //   applied across your whole client. Spectators always see the default set.
 
-export interface PatronOption {
-    value: string;
-    label: string;
-    thumbnail: string;
-}
-
-export interface CosmeticMaterial {
+interface CosmeticMaterial {
     id: string;
     label: string;
     patron: boolean;
 }
 
-export interface CosmeticType {
+interface CosmeticType {
     id: string;
     label: string;
 }
@@ -64,10 +61,6 @@ export const tokenMaterials: CosmeticMaterial[] = [
 ];
 
 const PATRON_MATERIALS = new Set(["gold", "nacre"]);
-
-export const DEFAULT_DIAL = "wood/default"; // free default rendered for everyone
-export const DEFAULT_PATRON_DIAL = "nacre/default"; // shown for a patron whose pick isn't transmitted
-export const DEFAULT_TOKENS = "default";
 
 // Fallback frame used when a (placeholder/missing) dial asset fails to load in the picker.
 export const FALLBACK_DIAL_FRAME = asset("dials/wood/default.webp");
@@ -129,8 +122,8 @@ export function tokenImage(material: string, kind: "fate" | "honor" | "firstplay
 
 // Honour-status stones (honored / dishonored / tainted) are not selectable cosmetics;
 // they always use their own stone art, independent of the chosen token material.
-export const DEFAULT_HONORED_STONE = asset("tokens/honor_stone.webp");
-export const DEFAULT_DISHONORED_STONE = asset("tokens/dishonor_stone.webp");
+const DEFAULT_HONORED_STONE = asset("tokens/honor_stone.webp");
+const DEFAULT_DISHONORED_STONE = asset("tokens/dishonor_stone.webp");
 
 // The token material the viewer actually sees: patron materials require patron status,
 // and spectators always fall back to the default set.
@@ -178,14 +171,11 @@ export const ringSets: CosmeticMaterial[] = [
     { id: "gold", label: "Gold", patron: true }
 ];
 
-export const DEFAULT_RINGS = "default";
-export const ringElements = ["air", "earth", "fire", "void", "water"] as const;
-
 export function ringSetImage(set: string, conflictType: string | undefined, element: string): string {
     return asset(`rings/${set}/${conflictType || "military"}-${element}.webp`);
 }
 
-export interface RingSetResolutionInput {
+interface RingSetResolutionInput {
     viewer: PatronViewerConfig;
     isPatronByUsername: Record<string, boolean>;
     ringSetByUsername: Record<string, string>;
@@ -219,7 +209,7 @@ export function resolveRingSet(input: RingSetResolutionInput): string {
 
 // --- Settings + viewer config ----------------------------------------------
 
-export interface PatronSettings {
+interface PatronSettings {
     dial: string; // "<material>/<type>"
     tokens: string; // token material id
     rings: string; // ring set id ("default" + patron sets)
@@ -231,12 +221,7 @@ export interface PatronViewerConfig extends PatronSettings {
     spectating: boolean;
 }
 
-export const defaultPatronSettings: PatronSettings = {
-    dial: DEFAULT_DIAL,
-    tokens: DEFAULT_TOKENS,
-    rings: DEFAULT_RINGS,
-    usePromos: false
-};
+export const defaultPatronSettings: PatronSettings = sharedPatronDefaults;
 
 // Coerce a stored ring value to a valid set id. Legacy boolean values (the old on/off
 // toggle, which never had real art) collapse to the default.
@@ -248,7 +233,7 @@ export function normalizeRingsValue(value: unknown): string {
 }
 
 // Coerce a stored dial value to a valid "<material>/<type>" string (handles legacy names).
-export function normalizeDialValue(value: unknown): string {
+function normalizeDialValue(value: unknown): string {
     if(typeof value !== "string" || !value) {
         return DEFAULT_DIAL;
     }
@@ -257,7 +242,7 @@ export function normalizeDialValue(value: unknown): string {
 }
 
 // Coerce a stored token value to a valid material id (handles the legacy boolean toggle).
-export function normalizeTokenValue(value: unknown): string {
+function normalizeTokenValue(value: unknown): string {
     if(typeof value === "string" && tokenMaterials.some(m => m.id === value)) {
         return value;
     }

@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import React from "react";
-import { Register } from "../../client/Register.tsx";
+import Register from "../../client/Register.tsx";
 
 const makeTestStore = () => configureStore({
     reducer: { auth: (state = {}) => state, api: (state = {}) => state },

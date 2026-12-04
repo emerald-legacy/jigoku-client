@@ -98,7 +98,7 @@ function deckDefaults(deck: EditableDeck, propDeck: Deck | undefined, factions?:
     return changed ? updated : null;
 }
 
-export interface InnerDeckEditorProps {
+interface InnerDeckEditorProps {
     alliances?: Record<string, Faction>;
     cards?: Record<string, Card>;
     deck?: Deck;

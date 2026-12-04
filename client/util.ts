@@ -1,6 +1,6 @@
 import type { Card } from "./types/game";
 
-export interface DragData {
+interface DragData {
     card: Card;
     source: string;
 }

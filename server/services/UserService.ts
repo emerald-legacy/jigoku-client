@@ -3,7 +3,7 @@ import type { Collection, Db, ObjectId } from "mongodb";
 import logger from "../log.js";
 import { toObjectId } from "../db.js";
 
-export interface UserRecord {
+interface UserRecord {
     _id?: ObjectId;
     username: string;
     email?: string;

@@ -8,8 +8,6 @@ import { useAppSelector, useAppDispatch } from "./hooks";
 import type { Deck } from "./types/deck";
 import type { RootState } from "./types/redux";
 
-export { default as InnerDeckEditor } from "./InnerDeckEditor";
-
 function mapStateToProps(state: RootState) {
     return {
         apiError: state.api.message,

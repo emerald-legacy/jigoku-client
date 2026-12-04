@@ -4,7 +4,7 @@ import type { Deck } from "../../client/types/deck.js";
 import logger from "../log.js";
 import { toObjectId } from "../db.js";
 
-export interface DeckRecord extends Deck {
+interface DeckRecord extends Deck {
     username?: string;
     deckName?: string;
     id?: string;

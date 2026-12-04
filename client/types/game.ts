@@ -18,7 +18,7 @@ export interface AbilityLimit {
     exhausted: boolean;
 }
 
-export interface SkillModifier {
+interface SkillModifier {
     name: string;
     amount: number;
 }
@@ -198,7 +198,7 @@ export interface Button {
     timerCancel?: boolean;
 }
 
-export interface TargetingDescriptor {
+interface TargetingDescriptor {
     type?: string;
     name?: string;
     id?: string;

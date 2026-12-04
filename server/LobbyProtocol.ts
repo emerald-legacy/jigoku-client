@@ -19,7 +19,7 @@ export interface UserIdentity {
     emailHash?: string;
 }
 
-export interface DeckDTO {
+interface DeckDTO {
     _id?: unknown;
     name?: string;
     selected?: boolean;
@@ -33,7 +33,7 @@ export interface DeckDTO {
     [key: string]: unknown;
 }
 
-export interface PendingPlayerDTO {
+interface PendingPlayerDTO {
     id: string;
     name: string;
     user?: UserIdentity & { settings?: unknown };
@@ -46,7 +46,7 @@ export interface PendingPlayerDTO {
     agenda?: { cardData?: { code?: string } };
 }
 
-export interface PendingSpectatorDTO {
+interface PendingSpectatorDTO {
     id: string;
     name: string;
     user?: UserIdentity;
@@ -72,7 +72,7 @@ export interface PendingGameDTO {
     gameChat?: unknown;
 }
 
-export interface PlayerSaveState {
+interface PlayerSaveState {
     name: string;
     faction: string;
     honor: number;
@@ -81,7 +81,7 @@ export interface PlayerSaveState {
     deckId?: string;
 }
 
-export interface GameSaveState {
+interface GameSaveState {
     id?: unknown;
     gameId: string;
     startedAt?: Date | string;
@@ -168,7 +168,7 @@ export type InboundMessage =
     | { command: "GAMEWIN"; arg: GameWinPayload }
     | { command: "PLAYERLEFT"; arg: PlayerLeftPayload };
 
-export type InboundCommand = InboundMessage["command"];
+type InboundCommand = InboundMessage["command"];
 
 // ----- Outbound (lobby → game-node) — mirrors game-node InboundMessage -----
 
@@ -242,7 +242,7 @@ function isSpectatorSummary(value: unknown): value is { id: string; name: string
     return isRecord(value) && typeof value.id === "string" && typeof value.name === "string";
 }
 
-export function isGameSummary(value: unknown): value is GameSummary {
+function isGameSummary(value: unknown): value is GameSummary {
     return isRecord(value) && typeof value.id === "string" && typeof value.name === "string" && typeof value.owner === "string" &&
         typeof value.allowSpectators === "boolean" && typeof value.manualMode === "boolean" && typeof value.started === "boolean" &&
         isDate(value.createdAt) && isOptionalDate(value.startedAt) && isOptionalString(value.gameType) &&

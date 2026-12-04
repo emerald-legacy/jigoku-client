@@ -78,11 +78,7 @@ function toObjectId(id) {
 }
 
 export {
-    connect,
-    close,
-    getDb,
-    toObjectId,
-    ObjectId
+    toObjectId
 };
 
 export default {

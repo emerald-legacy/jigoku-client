@@ -38,7 +38,7 @@ function hasDeckContentChanged(oldDeck: Deck, newDeck: Deck) {
     return getDeckHash(oldDeck) !== getDeckHash(newDeck);
 }
 
-export interface InnerDeckStatusProps {
+interface InnerDeckStatusProps {
     className?: string;
     deck?: Deck;
     updateDeckStatus?: (deckId: string, status: DeckStatusResult) => void;

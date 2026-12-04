@@ -1,6 +1,6 @@
 import { asset } from "./assetUrl";
 
-export interface BackgroundOption {
+interface BackgroundOption {
     value: string;
     label: string;
     thumbnail: string;
