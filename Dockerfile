@@ -1,5 +1,5 @@
 # Build stage
-FROM node:26.13-alpine3.23@sha256:e6c03d42b46af3b1e98207e59f06a43cfe5efd3ec4b4d3d9802bddf04f833374 AS builder
+FROM node:26.14-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc AS builder
 
 WORKDIR /app
 
@@ -24,7 +24,7 @@ RUN mkdir -p server/logs public/img/cards && npm run build:all && npm prune --om
     && if [ -n "$CI" ]; then find public -name '*.map' -delete; fi
 
 # Production stage
-FROM node:26.13-alpine3.23@sha256:e6c03d42b46af3b1e98207e59f06a43cfe5efd3ec4b4d3d9802bddf04f833374
+FROM node:26.14-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc
 
 
 WORKDIR /app
