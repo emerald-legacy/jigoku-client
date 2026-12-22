@@ -48,7 +48,7 @@
     "express-rate-limit": "8.7.6",
     "express-session": "1.19.0",
     "fflate": "0.8.4",
-    "helmet": "8.3.0",
+    "helmet": "9.0.0",
     "jsonwebtoken": "9.0.3",
     "lucide-react": "1.91.0",
     "mongodb": "7.10.0",
